@@ -1,23 +1,15 @@
-# Cellio Lab
-Static, self-contained website. No framework, dependencies, build step, or external image hosting required.
+# Cellio Lab | celliolab.com
 
-## Local preview
-Open index.html, or from this folder run:
-```
-python -m http.server 8080
-```
-Browse http://localhost:8080.
+This directory is the entire site. No package manager, build command, database or private keys are needed.
 
-## GitHub Pages hosting
-1. Push the contents of this folder (including assets) to the `main` branch.
-2. In repository Settings > Pages, set Source to `Deploy from a branch`, then select `main / (root)`.
-3. The committed `CNAME` file configures the custom domain `celliolab.com`.
-4. In your DNS provider, configure the apex domain for GitHub Pages and point `www` to `harshbhalodia.github.io` or remove `www` if it is not used.
-5. The `.nojekyll` file bypasses Jekyll processing.
+## Preview and deploy
 
-The site is concept content. Product images and facility scenes are AI-generated illustrations. All prices, technical claims, products, business operations and availability need verification before commercial launch. The store has browser-local demo cart and summary generation only; it does not transmit enquiry data, take payments or accept real orders. Use a proper commerce backend for real orders.
+1. Keep a backup or commit your existing site. Extract the contents at the repository root. Keep the assets directory intact, including the DM Sans licence. Keep any unrelated verification files or repository settings. Both index.html and CNAME belong at the top level.
+2. Preview by opening index.html or running `python3 -m http.server 8080` here and visiting http://localhost:8080. Links between sites target the real domains. To test the pair locally use two ports and change both URLs in settings.js in both folders. Restore the production URLs before publishing.
+3. Check settings.js and products.js, and search index.html for the fallback sales address and any company details you need to change. Verify the inbox by sending a test message yourself. Confirm all catalogue entries and replace concept images with actual product photos once available. Apply the same catalogue edits in both projects. Colour numbers map to reel-N.webp. Keep each product ID stable for links and saved quotes.
+4. Push each folder to its own GitHub repository. These files include a CNAME and .nojekyll for static compatibility. GitHub Pages limits prohibit hosting online businesses, ecommerce, and sites primarily facilitating commercial transactions. For commercial use connect the repositories to a suitable hosting provider such as Cloudflare Pages instead. https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits
+5. Cloudflare Pages via Git integration, one project per repository. Select your production branch, framework None, build command `exit 0`, output directory `.` for this root. Verify the preview URLs before switching domains. Add celliolab.com through that project's Custom domains panel and follow the DNS prompt. A CNAME file alone does not connect Cloudflare Pages. Preserve your mail records. Verify HTTPS and both sites before retiring the old deployment. https://developers.cloudflare.com/pages/framework-guides/deploy-anything/
 
-## Production links
-Corporate site and store point to each other at https://celliolab.com and https://store.celliolab.com. Until both DNS settings are live, the cross-site links will not resolve to these projects.
+## Test
 
-Custom domain for this project: **celliolab.com**.
+Check mobile menus, relevant links, filters, swatches, the material calculator, estimated currency conversions and quote contact details. The store saves quote items in browser storage where available. Free-text notes last for the current page only. The buyer downloads a plain text request or opens an email draft and must send it. Long requests use the file option. No server receives forms, no payment is taken and stock is not reserved. Price, tax and shipping need written confirmation. Header and footer navigation require JavaScript for dynamic links. Images include generated illustrations from the original concept and the new brand artwork.

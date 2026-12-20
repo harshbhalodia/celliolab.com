@@ -1,0 +1,22 @@
+#guide h2,.about h2{margin:17px 0 30px}
+.guide-layout,.plans,.about{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.guide-layout{grid-template-columns:4fr 6fr;gap:5%}.choices{display:grid}.choices button{display:flex;align-items:center;gap:16px;font-size:clamp(17px,1.5vw,24px);text-align:left;padding:22px 0;border-bottom:1px solid #fff3;letter-spacing:-.03em}
+.choices svg{margin-left:auto}.choices small{font:13px monospace;letter-spacing:.06em}
+.choices button[aria-pressed=true],.choices button:hover{color:#ff7942}
+.answer{display:grid;grid-template-columns:45% 55%;background:#292a2b;border-radius:15px;overflow:hidden}
+.answer>div{padding:clamp(22px,2.4vw,46px);align-self:center}
+.answer img{height:100%;width:100%;object-fit:cover;min-height:0}.answer img.single{object-fit:contain;background:white;padding:10%}
+.answer p,.plans p,.about p{margin:16px 0 22px;max-width:540px}.answer a:hover{color:var(--fire)}
+.note{font-size:13px;margin-top:25px}.plans img{aspect-ratio:2;object-fit:cover;border-radius:14px;width:100%;margin-bottom:25px}.plans p,.about p{color:#505253}.plans article{display:flex;flex-direction:column}.plans .text{margin-top:auto}
+#planner{margin-top:45px;padding:clamp(25px,3.2vw,56px);border-radius:16px;border:1px solid var(--line)}
+.switch{display:flex;padding:4px;border-radius:30px;background:var(--paper)}
+.switch button{border-radius:24px;padding:9px 16px;font-size:14px;font-weight:bold}.switch [aria-pressed=true]{background:var(--ink);color:white}
+#calc{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:26px 0 15px}label{font-size:14px;font-weight:bold;min-width:0}
+#calc input,#calc select{width:100%;font-size:16px;font-weight:400;display:block;margin-top:8px;height:49px}
+.result{margin-top:20px;padding-top:20px;border-top:1px solid var(--line);font-size:23px;letter-spacing:-.03em}
+#about{background:var(--paper)}.about{gap:9%}.about h2{max-width:520px}
+details{border-bottom:1px solid #ccc;padding:20px 0}details p{margin-bottom:0!important}details a{margin-top:12px}
+summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:bold;font-size:18px;letter-spacing:-.02em}
+summary::-webkit-details-marker{display:none}summary:after{content:'+';font-size:22px}details[open] summary:after{content:'−'}
+@media(max-width:960px){.guide-layout{grid-template-columns:1fr;gap:25px}.answer img{max-height:300px}.choices button{padding:15px 0}#calc{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.answer,.plans,.about{grid-template-columns:1fr;gap:0}.answer img{height:180px}.answer img.single{padding:12px}.plans,.about{gap:32px}#planner .row{align-items:start;flex-direction:column}#planner{padding:20px}#calc{gap:14px}#calc label:last-child{grid-column:1/-1}#calc label:nth-child(3){grid-column:1/-1}#calc label{font-size:13px}#calc input{padding:8px}.result{font-size:18px}}

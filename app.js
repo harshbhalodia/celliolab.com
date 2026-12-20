@@ -1,9 +1,38 @@
-const materials={
- PLA:{title:'PLA — Everyday creativity',img:'pla',desc:'A versatile starting point for accessible 3D printing, visual prototypes and decorative parts.',ratings:[['Ease of printing',5,'High'],['Flexibility',1,'Low'],['Heat resistance',2,'Low'],['Stiffness',4,'High']],uses:'Concept models, educational projects, decorative products.'},
- PETG:{title:'PETG — Functional versatility',img:'petg',desc:'A common choice when practical components need a combination of toughness and straightforward processing.',ratings:[['Ease of printing',4,'Good'],['Flexibility',2,'Low'],['Heat resistance',3,'Moderate'],['Stiffness',3,'Moderate']],uses:'Functional housings, brackets, workshop fixtures.'},
- TPU:{title:'TPU — Flexible components',img:'tpu',desc:'Elastomeric material for parts that require flexibility, grip, or cushioning. Printability varies with hardness.',ratings:[['Ease of printing',2,'Challenging'],['Flexibility',5,'High'],['Heat resistance',2,'Varies'],['Stiffness',1,'Low']],uses:'Protective sleeves, flexible grippers, bumpers and seals.'},
- 'PA6-CF':{title:'PA6-CF — Engineering applications',img:'cf',desc:'Carbon-fiber reinforced nylon for suitable engineering designs; dry material and an abrasion-resistant nozzle are generally needed.',ratings:[['Ease of printing',2,'Challenging'],['Flexibility',1,'Low'],['Heat resistance',4,'High'],['Stiffness',5,'High']],uses:'Jigs, fixtures, and demanding mechanical prototypes subject to validation.'}
-};
-const $=s=>document.querySelector(s);
-function show(key){const m=materials[key];$('#material-title').textContent=m.title;$('#material-desc').textContent=m.desc;$('#material-image').src='assets/'+m.img+'.webp';$('#material-image').alt=key+' filament';$('#material-label').textContent=key;$('#material-uses').textContent=m.uses;$('#ratings').innerHTML=m.ratings.map(r=>'<div class="rating"><span>'+r[0]+'</span><span class="meter" aria-hidden="true"><i style="width:'+(r[1]*20)+'%"></i></span><b>'+r[2]+'</b></div>').join('');document.querySelectorAll('[data-material]').forEach(b=>{b.classList.toggle('active',b.dataset.material===key);b.setAttribute('aria-pressed',b.dataset.material===key)})}
-document.querySelectorAll('[data-material]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.material)));$('#menu').addEventListener('click',()=>{const open=$('#nav').classList.toggle('open');$('#menu').setAttribute('aria-expanded',open)});$('#nav').addEventListener('click',()=>{$('#nav').classList.remove('open');$('#menu').setAttribute('aria-expanded','false')});show('PLA');
+const range=$('#range');
+range.innerHTML=products.slice(0,4).map(p=>card(p)).join('');
+bindCards(range);
+const choices=[
+ ['Models & classroom projects','pla','A straightforward starting point for visual models. Choose PLA Matte for a softer, low-gloss surface.','creative'],
+ ['Brackets & housings','petg','Consider PETG for practical parts. Print a small section first to check clearances and bed release.','engineering'],
+ ['Grips & flexible parts','tpu','Try a flexible material for grips and sleeves. Check whether your extruder can feed TPU before selecting it.','reel-3'],
+ ['Jigs & tooling trials','cf','Consider reinforced nylon when stiffness matters. Check drying, nozzle and printer requirements with the grade data sheet.','reel-4']
+];
+$('.choices').innerHTML=choices.map(([title],i)=>`<button data-choice="${i}"><small>0${i+1}</small>${title}${icon('arrow')}</button>`).join('');
+function show(i){
+ const [,id,copy,file]=choices[i];
+ $$('[data-choice]').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+ $('.answer').innerHTML=`<img class="${i>1?'single':''}" src="assets/${file}.webp" alt="${choices[i][0]}" loading="lazy"><div><h3>${item(id).name}</h3><p>${copy}</p><a class="text" href="${url(id)}">View filament ${icon('external')}</a></div>`;
+}
+$$('[data-choice]').forEach((b,i)=>b.onclick=()=>show(i));show(0);
+$('#kind').innerHTML=products.filter(p=>p.colours).map(p=>'<option value="'+p.id+'">'+p.name+'</option>').join('');
+let mode='class';
+function update(){
+ const valid=$('#calc').checkValidity();
+ const grams=+$('#num').value*+$('#grams').value*(100+Number($('#extra').value))/100;
+ const n=Math.ceil(grams/1000),go=$('#transfer');
+ $('#estimate').textContent=valid?grams.toLocaleString('en-CA',{maximumFractionDigits:2})+' g  ·  '+n.toLocaleString('en-CA')+' × 1 kg spool'+(n===1?'':'s'):'Check the quantities above';
+ go.hidden=!valid||n>9999;go.style.display=go.hidden?'none':'flex';
+ if(n>9999&&valid)$('#estimate').textContent+=' — email us for large volumes';
+ go.href=url($('#kind').value)+'&qty='+n+'&plan='+mode;
+}
+$$('[data-plan]').forEach(b=>b.onclick=()=>{
+ const farm=b.dataset.plan==='farm';
+ if(mode!==b.dataset.plan){
+  mode=b.dataset.plan;$('#planTitle').textContent=farm?'Production calculator':'Class project calculator';
+  $('#units').textContent=farm?'Parts to print':'Student projects';
+  $('#num').value=farm?200:30;$('#grams').value=farm?85:60;$('#extra').value=farm?10:15;$('#kind').value=farm?'petg':'pla';
+  $$('.switch button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.plan===mode));update();
+ }
+ if(b.classList.contains('text'))$('#planner').scrollIntoView();
+});
+$('#calc').oninput=update;$('#calc').onsubmit=e=>e.preventDefault();update();
