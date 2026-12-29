@@ -33,3 +33,27 @@ const products = [
   use:'Filament conditioning for two spools. Select your destination for a power and plug compatibility check.',
   check:'Request voltage, certification, spool dimensions and supported drying range for your region.'}
 ];
+
+const divisions={accessories:'Accessories',robotics:'Mini robots & drones',machines:'Machines & equipment',education:'Education & experiments'};
+const existing={pla:['education'],petg:['accessories','machines'],matte:['accessories','education'],tpu:['accessories','robotics'],cf:['robotics','machines'],
+  bundle:['education'],plate:['accessories'],hotend:['accessories'],dryer:['machines']};
+products.forEach(p=>p.div=existing[p.id]);
+
+// Sourced on request, so no price. To add one: [id, name, type, divisions, description]
+[
+ ['mcu','ESP32 & controller boards','Boards',['robotics','education','machines'],'Ready-made controllers for connected and programmable builds.'],
+ ['driver','Motor & servo driver boards','Boards',['robotics','machines','education'],'Drive DC motors, steppers and servos from your controller.'],
+ ['display','Display modules','Boards',['accessories','education','robotics'],'Small screens for status, readings and robot expressions.'],
+ ['servo','Servo motors','Motors',['robotics','machines','education'],'Micro and metal-gear servos for joints, grippers and steering.'],
+ ['dcmotor','DC & stepper motors','Motors',['robotics','machines'],'Geared DC motors for wheels and steppers for precise motion.'],
+ ['dronemotor','Drone motors & speed controllers','Motors',['robotics'],'Propulsion parts matched to your frame and power pack.'],
+ ['distance','Distance & motion sensors','Sensors',['robotics','machines','education'],'Obstacle, range and orientation sensing.'],
+ ['climate','Climate & soil sensors','Sensors',['education','machines','accessories'],'Temperature, humidity, pressure and soil moisture.'],
+ ['camera','Camera modules','Sensors',['robotics','machines'],'Cameras for vision and AI experiments.'],
+ ['cables','Cables & connectors','Cables',['accessories','robotics','machines','education'],'USB, jumper and power leads for your boards and modules.'],
+ ['power','Power supplies & battery packs','Accessories',['accessories','robotics','machines'],'Power matched to your voltage and current needs.'],
+ ['hardware','Wheels, bearings & fasteners','Accessories',['robotics','machines'],'Mechanical parts for moving assemblies.'],
+ ['starter','Electronics experiment kit','Kits',['education'],'A parts set built around the concepts you want students to learn.'],
+ ['bench','Mini machine & automation builds','Equipment',['machines'],'Compact fixtures and machines designed around one job.']
+].forEach(([id,name,family,div,use])=>products.push({id,name,family,div,use,tag:'On request',img:'part.svg',spec:'Sourced to your specification',
+  check:'Tell us the model, voltage, size and connector you need. We confirm compatibility, price and lead time in your quote.'}));
