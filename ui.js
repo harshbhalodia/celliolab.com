@@ -149,7 +149,7 @@ function product(x,q=1){
  share(x.id);
  const update=()=>{$('subtotal').textContent=x.price?'Est. '+money(clamp($('number').value,99999)*x.price):'Quoted by email'};update();$('number').oninput=update;
  if(x.colors){
- function paint(){$('selected').textContent='Colour · '+DB.colors[color][0];all('.swatch').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.color===color));document.querySelector('#content img').src='assets/reel-'+color+'.webp'}
+ function paint(){$('selected').textContent='Colour · '+DB.colors[color][0];all('.swatch').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.color===color));document.querySelector('#content img').src='assets/'+(x.spool==='light'?'reel-light-':'reel-')+color+'.webp'}
  all('.swatch').forEach(b=>b.onclick=()=>{color=+b.dataset.color;paint()});paint()
  }
  if(mix){

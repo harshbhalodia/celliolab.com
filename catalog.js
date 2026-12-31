@@ -117,7 +117,8 @@ const DB = {
         4
       ],
       "opts": null,
-      "img": "reel-4.webp"
+      "spool": "light",
+      "img": "reel-light-4.webp"
     }
   ],
   "projects": []
